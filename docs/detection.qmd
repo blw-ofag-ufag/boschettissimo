@@ -23,7 +23,7 @@ Die Methode wurde anhand von unabhängigen Referenzdaten (ALL-EMA) evaluiert und
 
 Die verwendeten Datensätze sind im Kapitel «Datengrundlage» beschrieben; hier wird nur ihre Rolle in der Baumerkennung zusammengefasst.
 
-- **Vegetationshöhenmodell** (@sec-vhm): Die Segmentierung basiert auf dem LiDAR-basierten VHM mit 0.5 m Auflösung. Da dieses noch nicht für die ganze Schweiz vorliegt, ist die operationelle Verarbeitung vorerst auf die 13 Kantone mit aktueller LiDAR-Erfassung beschränkt.
+- **Vegetationshöhenmodell** (@sec-vhm): Die Segmentierung basiert auf dem LiDAR-basierten VHM mit 0.5 m Auflösung. Da die neuste Messkampagne noch nicht in der ganzen Schweiz durchgeführt worden ist, ist die operationelle Verarbeitung vorerst auf die 13 Kantone mit aktueller LiDAR-Erfassung beschränkt.
 - **Digitales Höhenmodell DHM25** (@sec-dhm25): für die Ableitung von Höhe ü. M., Hangneigung und Exposition. Da es ursprünglich im Koordinatensystem LV03 ohne CRS-Tag vorliegt, wird es einmalig mittels `gdalwarp` nach LV95 (EPSG:2056) reprojiziert.
 - **Landwirtschaftliche Nutzfläche** (@sec-153.5 und @sec-153.1): räumliche Referenz für die LN. Die Segmentierung wird ausschliesslich innerhalb dieser Flächen (zzgl. eines Puffers, siehe unten) durchgeführt, damit keine Bäume ausserhalb der LN (z. B. im geschlossenen Wald) unnötig prozessiert werden.
 - **Wald** (@sec-tlm-wald): Objektart *Wald* der Bodenbedeckung aus swissTLM3D, als Waldmaske für die Merkmalsberechnung.
