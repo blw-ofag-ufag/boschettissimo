@@ -102,7 +102,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6a629bff3a0aec5539adec26986c1e98.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -286,14 +286,8 @@ window.Quarto = {
    
   <ul>
   <li><a href="#übersicht" id="toc-übersicht" class="nav-link active" data-scroll-target="#übersicht"><span class="header-section-number">4.1</span> Übersicht</a></li>
-  <li><a href="#eingangsdaten" id="toc-eingangsdaten" class="nav-link" data-scroll-target="#eingangsdaten"><span class="header-section-number">4.2</span> Eingangsdaten</a>
-  <ul class="collapse">
-  <li><a href="#vegetationshöhenmodell-vhm" id="toc-vegetationshöhenmodell-vhm" class="nav-link" data-scroll-target="#vegetationshöhenmodell-vhm"><span class="header-section-number">4.2.1</span> Vegetationshöhenmodell (VHM)</a></li>
-  <li><a href="#digitales-höhenmodell-dhm25" id="toc-digitales-höhenmodell-dhm25" class="nav-link" data-scroll-target="#digitales-höhenmodell-dhm25"><span class="header-section-number">4.2.2</span> Digitales Höhenmodell (DHM25)</a></li>
-  <li><a href="#landwirtschaftliche-nutzungsflächen-ln" id="toc-landwirtschaftliche-nutzungsflächen-ln" class="nav-link" data-scroll-target="#landwirtschaftliche-nutzungsflächen-ln"><span class="header-section-number">4.2.3</span> Landwirtschaftliche Nutzungsflächen (LN)</a></li>
-  <li><a href="#weitere-geobasisdaten-für-die-merkmalsberechnung" id="toc-weitere-geobasisdaten-für-die-merkmalsberechnung" class="nav-link" data-scroll-target="#weitere-geobasisdaten-für-die-merkmalsberechnung"><span class="header-section-number">4.2.4</span> Weitere Geobasisdaten für die Merkmalsberechnung</a></li>
-  </ul></li>
-  <li><a href="#referenzdaten-und-validierungsmethode" id="toc-referenzdaten-und-validierungsmethode" class="nav-link" data-scroll-target="#referenzdaten-und-validierungsmethode"><span class="header-section-number">4.3</span> Referenzdaten und Validierungsmethode</a></li>
+  <li><a href="#eingangsdaten" id="toc-eingangsdaten" class="nav-link" data-scroll-target="#eingangsdaten"><span class="header-section-number">4.2</span> Eingangsdaten</a></li>
+  <li><a href="#validierungsmethode" id="toc-validierungsmethode" class="nav-link" data-scroll-target="#validierungsmethode"><span class="header-section-number">4.3</span> Validierungsmethode</a></li>
   <li><a href="#evaluierte-segmentierungsmethoden" id="toc-evaluierte-segmentierungsmethoden" class="nav-link" data-scroll-target="#evaluierte-segmentierungsmethoden"><span class="header-section-number">4.4</span> Evaluierte Segmentierungsmethoden</a></li>
   <li><a href="#gewählte-methode" id="toc-gewählte-methode" class="nav-link" data-scroll-target="#gewählte-methode"><span class="header-section-number">4.5</span> Gewählte Methode</a>
   <ul class="collapse">
@@ -356,32 +350,19 @@ window.Quarto = {
 </section>
 <section id="eingangsdaten" class="level2" data-number="4.2">
 <h2 data-number="4.2" class="anchored" data-anchor-id="eingangsdaten"><span class="header-section-number">4.2</span> Eingangsdaten</h2>
-<section id="vegetationshöhenmodell-vhm" class="level3" data-number="4.2.1">
-<h3 data-number="4.2.1" class="anchored" data-anchor-id="vegetationshöhenmodell-vhm"><span class="header-section-number">4.2.1</span> Vegetationshöhenmodell (VHM)</h3>
-<p>Die Segmentierung basiert auf einem Vegetationshöhenmodell mit 0.5 m Auflösung, das auf Basis von LiDAR-Daten des Airborne Laserscannings der Schweiz (ALS) abgeleitet wird. Da diese hochaufgelösten Daten zum Zeitpunkt der Studie nicht für die ganze Schweiz vorlagen, wurde die operationelle Verarbeitung vorerst auf die 13 Kantone beschränkt, für die eine aktuelle LiDAR-Erfassung besteht (Stand Sommer 2026): Genf, Thurgau, Schwyz, Zürich, Freiburg, Glarus, Appenzell Ausserrhoden, Waadt, Zug, St.&nbsp;Gallen, Schaffhausen, Neuenburg und Appenzell Innerrhoden.</p>
-</section>
-<section id="digitales-höhenmodell-dhm25" class="level3" data-number="4.2.2">
-<h3 data-number="4.2.2" class="anchored" data-anchor-id="digitales-höhenmodell-dhm25"><span class="header-section-number">4.2.2</span> Digitales Höhenmodell (DHM25)</h3>
-<p>Für die Ableitung von Höhe ü. M., Hangneigung und Exposition wird das DHM25 von swisstopo <span class="citation" data-cites="swisstopo">(<a href="references.html#ref-swisstopo" role="doc-biblioref"><span class="nocase">swisstopo</span> 2024</a>)</span> verwendet. Da dieses ursprünglich im Koordinatensystem LV03 ohne CRS-Tag vorliegt, wird es einmalig mittels <code>gdalwarp</code> nach LV95 (EPSG:2056) reprojiziert.</p>
-</section>
-<section id="landwirtschaftliche-nutzungsflächen-ln" class="level3" data-number="4.2.3">
-<h3 data-number="4.2.3" class="anchored" data-anchor-id="landwirtschaftliche-nutzungsflächen-ln"><span class="header-section-number">4.2.3</span> Landwirtschaftliche Nutzungsflächen (LN)</h3>
-<p>Als räumliche Referenz für die landwirtschaftliche Nutzfläche dient der Datensatz der landwirtschaftlichen Kulturflächen (Perimeter LN und Sömmerungsflächen), der im Rahmen des Vollzugs der Direktzahlungsverordnung gesamtschweizerisch erfasst wird. Die Segmentierung wird ausschliesslich innerhalb dieser Flächen (zzgl. eines Puffers, siehe unten) durchgeführt, damit keine Bäume ausserhalb der LN (z. B. im geschlossenen Wald) unnötig prozessiert werden.</p>
-</section>
-<section id="weitere-geobasisdaten-für-die-merkmalsberechnung" class="level3" data-number="4.2.4">
-<h3 data-number="4.2.4" class="anchored" data-anchor-id="weitere-geobasisdaten-für-die-merkmalsberechnung"><span class="header-section-number">4.2.4</span> Weitere Geobasisdaten für die Merkmalsberechnung</h3>
-<p>Für die spätere ökologische Bewertung werden zusätzlich folgende Datensätze herangezogen:</p>
+<p>Die verwendeten Datensätze sind im Kapitel «Datengrundlage» beschrieben; hier wird nur ihre Rolle in der Baumerkennung zusammengefasst.</p>
 <ul>
-<li><strong>Wald</strong>: <code>TLM_BODENBEDECKUNG</code> (Objektart <em>Wald</em>) aus swissTLM3D <span class="citation" data-cites="swisstopo">(<a href="references.html#ref-swisstopo" role="doc-biblioref"><span class="nocase">swisstopo</span> 2024</a>)</span>, als Waldmaske.</li>
-<li><strong>Siedlung</strong>: Siedlungsflächen des Bundesamts für Raumentwicklung (ARE).</li>
-<li><strong>Biodiversitätsförderflächen (BFF)</strong>: Qualitätsstufe II und Vernetzungsflächen, kantonal geliefert und zu einem gesamtschweizerischen Datensatz zusammengeführt.</li>
-<li><strong>Kantonsgrenzen</strong> (swissBOUNDARIES3D), einzig zur Abgrenzung der aktuell prozessierten Kantone.</li>
+<li><strong>Vegetationshöhenmodell</strong> (<a href="data.html#sec-vhm" class="quarto-xref"><span>Kapitel 3.1.2</span></a>): Die Segmentierung basiert auf dem LiDAR-basierten VHM mit 0.5 m Auflösung. Da die neuste Messkampagne noch nicht in der ganzen Schweiz durchgeführt worden ist, ist die operationelle Verarbeitung vorerst auf die 13 Kantone mit aktueller LiDAR-Erfassung beschränkt.</li>
+<li><strong>Digitales Höhenmodell DHM25</strong> (<a href="data.html#sec-dhm25" class="quarto-xref"><span>Kapitel 3.1.4</span></a>): für die Ableitung von Höhe ü. M., Hangneigung und Exposition. Da es ursprünglich im Koordinatensystem LV03 ohne CRS-Tag vorliegt, wird es einmalig mittels <code>gdalwarp</code> nach LV95 (EPSG:2056) reprojiziert.</li>
+<li><strong>Landwirtschaftliche Nutzfläche</strong> (<a href="data.html#sec-153.5" class="quarto-xref"><span>Kapitel 3.2.2</span></a> und <a href="data.html#sec-153.1" class="quarto-xref"><span>Kapitel 3.2.3</span></a>): räumliche Referenz für die LN. Die Segmentierung wird ausschliesslich innerhalb dieser Flächen (zzgl. eines Puffers, siehe unten) durchgeführt, damit keine Bäume ausserhalb der LN (z. B. im geschlossenen Wald) unnötig prozessiert werden.</li>
+<li><strong>Wald</strong> (<a href="data.html#sec-tlm-wald" class="quarto-xref"><span>Kapitel 3.3.2</span></a>): Objektart <em>Wald</em> der Bodenbedeckung aus swissTLM3D, als Waldmaske für die Merkmalsberechnung.</li>
+<li><strong>Siedlung</strong> (<a href="data.html#sec-siedlung" class="quarto-xref"><span>Kapitel 3.4.1</span></a>) und <strong>Biodiversitätsförderflächen</strong> (<a href="data.html#sec-153.3" class="quarto-xref"><span>Kapitel 3.2.4</span></a>): für die Umgebungsmerkmale.</li>
+<li><strong>Kantonsgrenzen</strong> (<a href="data.html#sec-swissboundaries" class="quarto-xref"><span>Kapitel 3.4.2</span></a>): einzig zur Abgrenzung der aktuell prozessierten Kantone.</li>
 </ul>
 </section>
-</section>
-<section id="referenzdaten-und-validierungsmethode" class="level2" data-number="4.3">
-<h2 data-number="4.3" class="anchored" data-anchor-id="referenzdaten-und-validierungsmethode"><span class="header-section-number">4.3</span> Referenzdaten und Validierungsmethode</h2>
-<p>Als unabhängige Referenz dient das Arealstichprobenprogramm <strong>ALL-EMA</strong> des BAFU, in dem Gehölze in 170 Untersuchungsquadraten von Fachpersonen digitalisiert werden. Da die Erhebungsjahre der ALL-EMA-Digitalisierung nicht systematisch mit dem Jahr der LiDAR-Befliegung übereinstimmen, wurden nur jene 56 Untersuchungsquadrate für die Validierung der Segmentierung verwendet, bei denen eine ALS-Befliegung innerhalb von ±1 Jahr um das Erhebungsjahr der ALL-EMA-Daten vorliegt.</p>
+<section id="validierungsmethode" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="validierungsmethode"><span class="header-section-number">4.3</span> Validierungsmethode</h2>
+<p>Als unabhängige Referenz dienen die Gehölzpolygone des Monitoringprogramms ALL-EMA (<a href="data.html#sec-allema" class="quarto-xref"><span>Kapitel 3.5</span></a>). Da deren Erhebungsjahre nicht systematisch mit dem Jahr der LiDAR-Befliegung übereinstimmen, wurden nur jene 56 der 170 Untersuchungsquadrate für die Validierung der Segmentierung verwendet, bei denen eine ALS-Befliegung innerhalb von ±1 Jahr um das Erhebungsjahr der ALL-EMA-Daten vorliegt.</p>
 <p>Die Referenzpolygone wurden zusätzlich gefiltert, um möglichst nur eindeutige Einzelbäume (statt Baumgruppen oder Hecken) zu erhalten:</p>
 <ul>
 <li>Beschränkung auf die ALL-EMA-Gehölztypen <em>Obstanlagen</em>, <em>Hochstammobst</em> und <em>Einzelbaum/Baumgruppe</em>.</li>
@@ -511,7 +492,7 @@ d_\text{Krone} = 0.7 \cdot h + 3.5
 </section>
 <section id="verarbeitungsumfang" class="level2" data-number="4.8">
 <h2 data-number="4.8" class="anchored" data-anchor-id="verarbeitungsumfang"><span class="header-section-number">4.8</span> Verarbeitungsumfang</h2>
-<p>Die aktuelle Verarbeitung deckt die 13 Kantone mit aktueller LiDAR-Erfassung ab (siehe oben) und benötigt für diesen Umfang rund eine Woche Rechenzeit.</p>
+<p>Die aktuelle Verarbeitung deckt die 13 Kantone mit aktueller LiDAR-Erfassung ab (siehe <a href="data.html#sec-vhm" class="quarto-xref"><span>Kapitel 3.1.2</span></a>) und benötigt für diesen Umfang rund eine Woche Rechenzeit.</p>
 </section>
 <section id="eingesetzte-software" class="level2" data-number="4.9">
 <h2 data-number="4.9" class="anchored" data-anchor-id="eingesetzte-software"><span class="header-section-number">4.9</span> Eingesetzte Software</h2>
@@ -540,9 +521,6 @@ Roussel, Jean-Romain, David Auty, Nicholas C. Coops, u.&nbsp;a. 2020. <span>«li
 </div>
 <div id="ref-silva2016" class="csl-entry" role="listitem">
 Silva, Carlos A., Andrew T. Hudak, Lee A. Vierling, u.&nbsp;a. 2016. <span>«Imputation of Individual Longleaf Pine (Pinus palustris Mill.) Tree Attributes from Field and LiDAR Data»</span>. <em>Canadian Journal of Remote Sensing</em> 42 (5): 554–73. <a href="https://doi.org/10.1080/07038992.2016.1196582">https://doi.org/10.1080/07038992.2016.1196582</a>.
-</div>
-<div id="ref-swisstopo" class="csl-entry" role="listitem">
-<span class="nocase">swisstopo</span>. 2024. <em>swisstopo – Bundesamt für Landestopografie</em>. <a href="https://www.swisstopo.admin.ch">https://www.swisstopo.admin.ch</a>.
 </div>
 <div id="ref-deepforest" class="csl-entry" role="listitem">
 Weinstein, Ben G., Sergio Marconi, Mélaine Aubry-Kientz, Gregoire Vincent, Henry Senyondo, und Ethan P. White. 2020. <span>«DeepForest: A Python package for RGB deep learning tree crown delineation»</span>. <em>Methods in Ecology and Evolution</em> 11 (12): 1743–51. <a href="https://doi.org/10.1111/2041-210X.13472">https://doi.org/10.1111/2041-210X.13472</a>.
